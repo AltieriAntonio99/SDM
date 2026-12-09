@@ -1104,32 +1104,23 @@ namespace SDM.Helper
             #endregion
 
             #region variabili mail
-            string mailTos = "STUDIOASSOCIATO@GRUPPOSDM.IT";
-            //List<string> mailCCs = new List<string>();
+            string mailTos = "studiodemicco@grupposdm.it";
+            List<string> mailCCs = new List<string>();
             string mailSubject = "Pratica Studio Professionale";
             #endregion
 
-            //if(pratica != null && pratica.Sottocategoria == "Consulenza Legale Civile")
-            //{
-            //    mailCCs.Add("avvpasqualefuschino@virgilio.it");
-            //    mailCCs.Add("studiolegalebifulco@gmail.it");
-            //}
-            ////else if(pratica != null && pratica.Sottocategoria == "Consulenza Catastale")
-            ////{
-            ////    mailCCs.Add("");
-            ////}
-            //else if (pratica != null && pratica.Sottocategoria == "Consulenza del lavoro")
-            //{
-            //    mailCCs.Add("marcotorrecuso@yahoo.it");
-            //}
-            //else if (pratica != null && pratica.Sottocategoria == "Consulenza Contabile")
-            //{
-            //    mailCCs.Add("redconsulenz.italia@gmail.com");
-            //}
-            //else if (pratica != null && pratica.Sottocategoria == "Consulenza Legale Penale")
-            //{
-            //    mailCCs.Add("galdierocinzia@gmail.com");
-            //}
+            if (pratica != null && pratica.Sottocategoria == "Consulenza del lavoro")
+            {
+                mailTos = "studioassociato@grupposdm.it";
+            }
+            else if (pratica != null && pratica.Sottocategoria == "Consulenza Legale Civile")
+            {
+                mailTos = "studioassociato@grupposdm.it";
+            }            
+            else if (pratica != null && pratica.Sottocategoria == "Consulenza Legale Penale")
+            {
+                mailTos = "studioassociato@grupposdm.it";
+            }
 
             switch (metodo)
             {
@@ -1961,7 +1952,7 @@ namespace SDM.Helper
             #endregion
 
             #region variabili mail
-            string mailTos = "noleggio@grupposdm.it";
+            string mailTos = "documenti@grupposdm.it";
             string mailSubject = "Pratica Noleggio";
             #endregion
 
@@ -2379,7 +2370,7 @@ namespace SDM.Helper
             #endregion
 
             #region variabili mail
-            string mailTos = "assistenza@sdmservices.it";
+            string mailTos = "studioassociato@grupposdm.it";
             string mailSubject = "Pratica PresidiSanitari";
             #endregion
 
@@ -2524,7 +2515,6 @@ namespace SDM.Helper
         }
 
         #endregion
-
 
         #region Credito
         public List<Pratica> PraticaCredito(int idSede, string ruolo, string metodo, Pratica criteri)
@@ -2734,7 +2724,6 @@ namespace SDM.Helper
         }
 
         #endregion
-
 
         #region DownloadFileArea
         public List<Download> GetFileDownload(int idSezione)
