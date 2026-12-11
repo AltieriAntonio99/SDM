@@ -2370,7 +2370,7 @@ namespace SDM.Helper
             #endregion
 
             #region variabili mail
-            string mailTos = "studioassociato@grupposdm.it";
+            string mailTos = "assistenza@sdmservices.it";
             string mailSubject = "Pratica PresidiSanitari";
             #endregion
 
