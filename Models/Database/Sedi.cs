@@ -37,6 +37,7 @@ namespace SDM.Models.Database
         public string Acronimo { get; set; }
         public string Indirizzo { get; set; }
         public string Citta { get; set; }
+        public string Regione { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Agenzia> Agenzia { get; set; }

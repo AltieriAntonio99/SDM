@@ -356,6 +356,7 @@
           <Property Name="Acronimo" Type="varchar" MaxLength="50" />
           <Property Name="Indirizzo" Type="varchar" MaxLength="255" />
           <Property Name="Citta" Type="varchar" MaxLength="255" />
+          <Property Name="Regione" Type="nvarchar" MaxLength="100" />
         </EntityType>
         <EntityType Name="Sindacato">
           <Key>
@@ -2009,6 +2010,7 @@
           <NavigationProperty Name="Users" Relationship="MSSql204389Model.FK_User_Sede" FromRole="Sedi" ToRole="Users" />
           <NavigationProperty Name="Visure" Relationship="MSSql204389Model.FK_Visure_Sede" FromRole="Sedi" ToRole="Visure" />
           <NavigationProperty Name="Credito" Relationship="MSSql204389Model.FK_Credito_Sede" FromRole="Sedi" ToRole="Credito" />
+          <Property Name="Regione" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Sindacato">
           <Key>
@@ -3177,6 +3179,7 @@
           <EntitySetMapping Name="Sedi">
             <EntityTypeMapping TypeName="MSSql204389Model.Sedi">
               <MappingFragment StoreEntitySet="Sedi">
+                <ScalarProperty Name="Regione" ColumnName="Regione" />
                 <ScalarProperty Name="Citta" ColumnName="Citta" />
                 <ScalarProperty Name="Indirizzo" ColumnName="Indirizzo" />
                 <ScalarProperty Name="Acronimo" ColumnName="Acronimo" />

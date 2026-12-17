@@ -266,6 +266,7 @@ namespace SDM.Helper
             string logMessage;
             Patronato item;
             Pratica mailPratica;
+            Sedi sede = null;
             bool result = false;
             #endregion
 
@@ -281,14 +282,44 @@ namespace SDM.Helper
                     pratica.NumPratica = GetNextNumeroPratica(pratica.NumPratica, tipoPratica);
                     item = MapPraticaToNewPatronato(pratica);
                     mailPratica = MapPatronatoToPraticaMail(item);
-                    result = SalvaPratica(item, tipoPratica, mailTos, mailSubject, mailPratica, logMessage);
+                    
+                    if(pratica.IdSede.HasValue)
+                        sede = GetById<Sedi>(pratica.IdSede.Value);
+
+                    if(sede != null && sede?.Regione?.ToLower() == "lombardia")
+                    {
+                        mailTos = "milano@sdmservices.it";
+                        List<string> mailCCs = new List<string>
+                        {
+                            "assistenza@sdmservices.it"
+                        };
+                        result = SalvaPraticaWithCC(item, tipoPratica, mailTos, mailCCs, mailSubject, mailPratica, logMessage);
+
+                    }
+                    else
+                        result = SalvaPratica(item, tipoPratica, mailTos, mailSubject, mailPratica, logMessage);
                     break;
                 case "update":
                     logMessage = "ModificaPraticaPatronato";
                     var prevPratica = GetById<Patronato>(pratica.Id);
                     item = MapPraticaToPatronato(prevPratica, pratica);
                     mailPratica = MapPatronatoToPraticaMail(item);
-                    result = ModificaPratica(item, tipoPratica, mailTos, mailSubject, mailPratica, logMessage);
+
+                    if (pratica.IdSede.HasValue)
+                        sede = GetById<Sedi>(pratica.IdSede.Value);
+
+                    if (sede != null && sede?.Regione?.ToLower() == "lombardia")
+                    {
+                        mailTos = "milano@sdmservices.it";
+                        List<string> mailCCs = new List<string>
+                        {
+                            "assistenza@sdmservices.it"
+                        };
+                        result = ModificaPraticaWithCC(item, tipoPratica, mailTos, mailCCs, mailSubject, mailPratica, logMessage);
+
+                    }
+                    else
+                        result = ModificaPratica(item, tipoPratica, mailTos, mailSubject, mailPratica, logMessage);
                     break;
             }
 
@@ -2920,7 +2951,12 @@ namespace SDM.Helper
             try
             {
                 var result = Add<T>(item, tipoPratica);
-                if (result) _mail.SendMail(mailPratica, tipoPratica, mailTos, mailCCs, mailSubject);
+                if (result)
+                {
+                    var id = item.GetType().GetProperty("Id").GetValue(item);
+                    mailPratica.Id = Convert.ToInt32(id);
+                    _mail.SendMail(mailPratica, tipoPratica, mailTos, mailCCs, mailSubject);
+                }
                 return result;
             }
             catch (Exception ex)
