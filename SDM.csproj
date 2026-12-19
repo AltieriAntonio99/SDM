@@ -296,8 +296,12 @@
     <Content Include="Content\CustomStyle\MainStyle.css" />
     <Content Include="Content\Icone\allegati.svg" />
     <Content Include="Content\Icone\cestino.svg" />
+    <Content Include="Content\Icone\credito %28inattivo%29.svg" />
+    <Content Include="Content\Icone\credito.svg" />
     <Content Include="Content\Icone\edit.svg" />
     <Content Include="Content\Icone\giallo.svg" />
+    <Content Include="Content\Icone\noleggio %28inattivo%29.svg" />
+    <Content Include="Content\Icone\noleggio.svg" />
     <Content Include="Content\Icone\pulsanti\agenzia %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\agenzia.svg" />
     <Content Include="Content\Icone\pulsanti\archivio %28inattivo%29.svg" />
@@ -314,10 +318,6 @@
     <Content Include="Content\Icone\pulsanti\eventi.svg" />
     <Content Include="Content\Icone\pulsanti\finanza agevolata %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\finanza agevolata.svg" />
-    <Content Include="Content\Icone\pulsanti\infocert %28inattivo%29.svg" />
-    <Content Include="Content\Icone\pulsanti\infocert.svg" />
-    <Content Include="Content\Icone\pulsanti\namiral %28inattivo%29.svg" />
-    <Content Include="Content\Icone\pulsanti\namiral.svg" />
     <Content Include="Content\Icone\pulsanti\noleggio %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\noleggio.svg" />
     <Content Include="Content\Icone\pulsanti\patronato %28inattivo%29.svg" />
@@ -328,6 +328,8 @@
     <Content Include="Content\Icone\pulsanti\prenotazione sanitaria.svg" />
     <Content Include="Content\Icone\pulsanti\presidi sanitari %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\presidi sanitari.svg" />
+    <Content Include="Content\Icone\pulsanti\rilascio spid %28inattivo%29.svg" />
+    <Content Include="Content\Icone\pulsanti\rilascio spid.svg" />
     <Content Include="Content\Icone\pulsanti\scuola ed ente di formazione %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\scuola ed ente di formazione.svg" />
     <Content Include="Content\Icone\pulsanti\servizi di pagamento %28inattivo%29.svg" />
@@ -340,12 +342,14 @@
     <Content Include="Content\Icone\pulsanti\sos utenze e servizi.svg" />
     <Content Include="Content\Icone\pulsanti\studio professionale associato %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\studio professionale associato.svg" />
+    <Content Include="Content\Icone\pulsanti\utenze %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\utenze luce gas %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\utenze luce gas.svg" />
     <Content Include="Content\Icone\pulsanti\utenze telefonia %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\utenze telefonia mobile %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\utenze telefonia mobile.svg" />
     <Content Include="Content\Icone\pulsanti\utenze telefonia.svg" />
+    <Content Include="Content\Icone\pulsanti\utenze.svg" />
     <Content Include="Content\Icone\pulsanti\visure e certificati %28inattivo%29.svg" />
     <Content Include="Content\Icone\pulsanti\visure e certificati.svg" />
     <Content Include="Content\Icone\rosso.svg" />
